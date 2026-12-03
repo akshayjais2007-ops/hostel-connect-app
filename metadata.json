@@ -1,0 +1,6 @@
+{
+  "name": "Hostel Connect",
+  "description": "Modern hostel management platform for students, staff, and administration featuring real-time maintenance complaint tracking, role-based workflows, and instant notifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

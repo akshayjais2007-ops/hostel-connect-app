@@ -1,0 +1,285 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with role details and room or department information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 128 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "role": { "type": "string", "enum": ["student", "staff", "admin"] },
+        "roomNumber": { "type": "string", "maxLength": 64 },
+        "department": { "type": "string", "maxLength": 64 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Maintenance complaint reported by a student",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 128 },
+        "studentEmail": { "type": "string", "maxLength": 128 },
+        "roomNumber": { "type": "string", "maxLength": 64 },
+        "category": { "type": "string", "enum": ["Electrical", "Plumbing", "Furniture", "Cleaning", "Other"] },
+        "title": { "type": "string", "maxLength": 128 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "photoUrl": { "type": "string", "maxLength": 300000 },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Urgent"] },
+        "status": { "type": "string", "enum": ["Reported", "Assigned", "In Progress", "Resolved"] },
+        "assignedStaffId": { "type": "string", "maxLength": 128 },
+        "assignedStaffName": { "type": "string", "maxLength": 128 },
+        "staffNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "resolvedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["studentId", "category", "description", "status", "roomNumber"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real-time notification for complaint updates and alerts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 128 },
+        "message": { "type": "string", "maxLength": 500 },
+        "complaintId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "maxLength": 64 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "title", "message", "read"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Hostel notice broadcasted to residents",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 128 },
+        "content": { "type": "string", "maxLength": 2000 },
+        "category": { "type": "string", "enum": ["Mess", "Maintenance", "Events", "Exams", "General"] },
+        "priority": { "type": "string", "enum": ["Normal", "Urgent"] },
+        "isPinned": { "type": "boolean" },
+        "authorName": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["title", "content", "authorName", "category"]
+    },
+    "MessMenu": {
+      "title": "MessMenu",
+      "description": "Weekly mess menu entries by day of week",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 32 },
+        "day": { "type": "string", "maxLength": 32 },
+        "dayIndex": { "type": "number" },
+        "breakfast": { "type": "string", "maxLength": 1000 },
+        "lunch": { "type": "string", "maxLength": 1000 },
+        "dinner": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["day", "dayIndex", "breakfast", "lunch", "dinner"]
+    },
+    "MessFeedback": {
+      "title": "MessFeedback",
+      "description": "Student meal ratings with emojis and optional comments",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 128 },
+        "day": { "type": "string", "maxLength": 32 },
+        "mealType": { "type": "string", "enum": ["breakfast", "lunch", "dinner"] },
+        "menuItemPreview": { "type": "string", "maxLength": 256 },
+        "rating": { "type": "string", "enum": ["loved", "okay", "disliked"] },
+        "score": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["studentId", "day", "mealType", "rating"]
+    },
+    "MessPoll": {
+      "title": "MessPoll",
+      "description": "Admin polls for menu suggestions and student votes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 256 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "options": { "type": "array" },
+        "voters": { "type": "object" },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "options", "createdBy", "createdAt"]
+    },
+    "SOSAlert": {
+      "title": "SOSAlert",
+      "description": "Emergency SOS alert triggered by a resident",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 128 },
+        "studentEmail": { "type": "string", "maxLength": 128 },
+        "studentPhone": { "type": "string", "maxLength": 32 },
+        "roomNumber": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["Active", "Acknowledged", "Resolved"] },
+        "emergencyType": { "type": "string", "maxLength": 128 },
+        "location": { "type": "object" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "acknowledgedBy": { "type": "string", "maxLength": 128 },
+        "acknowledgedAt": { "type": "string" },
+        "resolvedBy": { "type": "string", "maxLength": 128 },
+        "resolvedAt": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["studentId", "studentName", "roomNumber", "status", "createdAt"]
+    },
+    "LostAndFoundItem": {
+      "title": "LostAndFoundItem",
+      "description": "Lost or found item posted by a hostel resident or staff",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["Lost", "Found"] },
+        "title": { "type": "string", "maxLength": 128 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "category": { "type": "string", "maxLength": 64 },
+        "photoUrl": { "type": "string", "maxLength": 300000 },
+        "date": { "type": "string", "maxLength": 64 },
+        "location": { "type": "string", "maxLength": 256 },
+        "status": { "type": "string", "enum": ["Active", "Resolved"] },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 128 },
+        "userRole": { "type": "string", "maxLength": 32 },
+        "userRoom": { "type": "string", "maxLength": 64 },
+        "userPhone": { "type": "string", "maxLength": 32 },
+        "userEmail": { "type": "string", "maxLength": 128 },
+        "resolvedAt": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["type", "title", "description", "category", "date", "location", "status", "userId", "userName", "createdAt"]
+    },
+    "LaundryBooking": {
+      "title": "LaundryBooking",
+      "description": "Student booking for laundry washing machine slots",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 32 },
+        "slotId": { "type": "string", "maxLength": 64 },
+        "slotLabel": { "type": "string", "maxLength": 128 },
+        "slotStartTime": { "type": "string" },
+        "slotEndTime": { "type": "string" },
+        "machineId": { "type": "string", "maxLength": 64 },
+        "machineName": { "type": "string", "maxLength": 64 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 128 },
+        "studentRoom": { "type": "string", "maxLength": 64 },
+        "studentPhone": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["active", "cancelled", "completed"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["date", "slotId", "machineId", "studentId", "studentName", "status", "createdAt"]
+    },
+    "LaundryMachine": {
+      "title": "LaundryMachine",
+      "description": "Hostel laundry machine availability and service status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["in_service", "out_of_service"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "name", "status"]
+    },
+    "HousekeepingMessage": {
+      "title": "HousekeepingMessage",
+      "description": "Quick room cleaning or supplies message sent by resident to housekeeping",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 128 },
+        "studentRoom": { "type": "string", "maxLength": 64 },
+        "studentPhone": { "type": "string", "maxLength": 32 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Sent", "Seen", "Done"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "handledBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["studentId", "studentName", "studentRoom", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles with role and room details"
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Complaints reported by students and handled by staff/admins"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "In-app real-time notifications for users"
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/Notice" },
+      "description": "Hostel notices for students and staff"
+    },
+    "/messMenu/{dayId}": {
+      "schema": { "$ref": "#/entities/MessMenu" },
+      "description": "Weekly day-by-day hostel mess menu"
+    },
+    "/messFeedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/MessFeedback" },
+      "description": "Student emoji ratings and comments for meals"
+    },
+    "/messPolls/{pollId}": {
+      "schema": { "$ref": "#/entities/MessPoll" },
+      "description": "Polls created by warden/admin regarding menu suggestions"
+    },
+    "/sosAlerts/{alertId}": {
+      "schema": { "$ref": "#/entities/SOSAlert" },
+      "description": "Live emergency SOS distress signals and incident timeline"
+    },
+    "/lostAndFound/{itemId}": {
+      "schema": { "$ref": "#/entities/LostAndFoundItem" },
+      "description": "Lost and found items posted by residents and staff"
+    },
+    "/laundryBookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/LaundryBooking" },
+      "description": "Laundry machine time slot reservations"
+    },
+    "/laundryMachines/{machineId}": {
+      "schema": { "$ref": "#/entities/LaundryMachine" },
+      "description": "Laundry machines service status"
+    },
+    "/housekeepingMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/HousekeepingMessage" },
+      "description": "Quick housekeeping messages and task statuses"
+    }
+  }
+}
